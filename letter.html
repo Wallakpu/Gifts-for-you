@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>envelope</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe5f0 0%, #ffd4e8 25%, #ffc2e0 50%, #ffb1d9 75%, #ffa0d1 100%);
+    font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 40px 20px;
+    position: relative;
+    overflow-x: hidden;
+    animation: backgroundGlow 8s ease-in-out infinite;
+}
+
+@keyframes backgroundGlow {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Floating hearts around the page */
+body::before {
+    content: '💌';
+    position: absolute;
+    font-size: 80px;
+    top: 10%;
+    left: 15%;
+    animation: heartFloat 6s ease-in-out infinite;
+    opacity: 0.3;
+}
+
+body::after {
+    content: '💕';
+    position: absolute;
+    font-size: 70px;
+    bottom: 15%;
+    right: 15%;
+    animation: heartFloat 7s ease-in-out infinite reverse;
+    opacity: 0.3;
+}
+
+@keyframes heartFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-30px) rotate(-10deg);
+    }
+    50% {
+        transform: translateY(-50px) rotate(0deg);
+    }
+    75% {
+        transform: translateY(-30px) rotate(10deg);
+    }
+}
+
+a {
+    display: inline-block;
+    position: relative;
+    animation: envelopeEntrance 2s ease-out;
+    cursor: pointer;
+}
+
+@keyframes envelopeEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(-100px) rotate(-20deg) scale(0.5);
+    }
+    60% {
+        transform: translateY(20px) rotate(5deg) scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+}
+
+/* Gentle floating animation after entrance */
+a {
+    animation: envelopeEntrance 2s ease-out, gentleFloat 4s ease-in-out infinite 2s;
+}
+
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(3deg);
+    }
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 20px 40px rgba(255, 105, 180, 0.4));
+    transition: all 0.4s ease;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% {
+        filter: drop-shadow(0 20px 40px rgba(255, 105, 180, 0.4)) brightness(1);
+    }
+    50% {
+        filter: drop-shadow(0 25px 50px rgba(255, 105, 180, 0.6)) brightness(1.1);
+    }
+}
+
+a:hover img {
+    transform: scale(1.1) rotate(-5deg);
+    filter: drop-shadow(0 30px 60px rgba(255, 105, 180, 0.7)) brightness(1.15);
+}
+
+/* Sparkles that appear on hover */
+a::before {
+    content: '✨';
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    font-size: 50px;
+    opacity: 0;
+    transition: all 0.4s ease;
+    pointer-events: none;
+}
+
+a::after {
+    content: '✨';
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    font-size: 50px;
+    opacity: 0;
+    transition: all 0.4s ease;
+    pointer-events: none;
+}
+
+a:hover::before {
+    opacity: 1;
+    top: -40px;
+    left: -40px;
+    animation: sparkleRotate 1s ease-in-out infinite;
+}
+
+a:hover::after {
+    opacity: 1;
+    bottom: -40px;
+    right: -40px;
+    animation: sparkleRotate 1s ease-in-out infinite 0.5s;
+}
+
+@keyframes sparkleRotate {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.3);
+    }
+}
+
+/* Hint text that appears after a moment */
+body {
+    position: relative;
+}
+
+@keyframes fadeInHint {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 0.8;
+        transform: translateY(0);
+    }
+}
+
+/* Click hint - using a pseudo element on body */
+@media (min-width: 769px) {
+    body {
+        position: relative;
+    }
+}
+
+/* Additional floating hearts */
+@keyframes floatAround {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.2;
+    }
+    25% {
+        transform: translate(30px, -40px) rotate(90deg);
+        opacity: 0.4;
+    }
+    50% {
+        transform: translate(60px, -20px) rotate(180deg);
+        opacity: 0.2;
+    }
+    75% {
+        transform: translate(30px, 0px) rotate(270deg);
+        opacity: 0.4;
+    }
+    100% {
+        transform: translate(0, 0) rotate(360deg);
+        opacity: 0.2;
+    }
+}
+
+/* Add more decorative hearts */
+a {
+    position: relative;
+}
+
+/* Pulsing glow effect around envelope */
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(255, 105, 180, 0.6);
+    }
+}
+
+a:hover {
+    animation: gentleFloat 4s ease-in-out infinite, pulseGlow 2s ease-in-out infinite;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    img {
+        width: 90% !important;
+        height: auto !important;
+    }
+    
+    body::before,
+    body::after {
+        font-size: 50px;
+    }
+    
+    a::before,
+    a::after {
+        font-size: 35px;
+    }
+}
+    </style>
+</head>
+<body>
+    <a href="gift1.html"><img src="vecteezy_pink-love-letter-envelope_28078412.png" alt="Envelope Image" width="600" height="auto"></a>
+</body>
+</html>

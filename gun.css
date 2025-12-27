@@ -1,0 +1,254 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a0a0a 0%, #4a0e1a 25%, #6b1428 50%, #4a0e1a 75%, #1a0a0a 100%);
+    font-family: 'Impact', 'Arial Black', 'Segoe UI', sans-serif;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    animation: backgroundPulse 3s ease-in-out infinite;
+}
+
+@keyframes backgroundPulse {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Dramatic red overlay flashes */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255, 0, 0, 0.3) 0%, transparent 70%);
+    animation: redFlash 2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes redFlash {
+    0%, 100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Angry emojis floating around */
+body::after {
+    content: '😡';
+    position: absolute;
+    font-size: 80px;
+    animation: angryFloat 5s ease-in-out infinite;
+    top: 10%;
+    right: 10%;
+    opacity: 0.3;
+}
+
+@keyframes angryFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-30px) rotate(-15deg);
+    }
+    75% {
+        transform: translateY(-30px) rotate(15deg);
+    }
+}
+
+h1 {
+    color: #ff0044;
+    font-size: 4em;
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 
+        0 0 10px rgba(255, 0, 68, 0.8),
+        0 0 20px rgba(255, 0, 68, 0.6),
+        0 0 30px rgba(255, 0, 68, 0.4),
+        5px 5px 10px rgba(0, 0, 0, 0.8);
+    animation: shakeAndGlow 0.5s ease-in-out infinite;
+    letter-spacing: 5px;
+    font-weight: 900;
+}
+
+@keyframes shakeAndGlow {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg);
+        text-shadow: 
+            0 0 10px rgba(255, 0, 68, 0.8),
+            0 0 20px rgba(255, 0, 68, 0.6),
+            0 0 30px rgba(255, 0, 68, 0.4),
+            5px 5px 10px rgba(0, 0, 0, 0.8);
+    }
+    25% {
+        transform: translateX(-5px) rotate(-2deg);
+        text-shadow: 
+            0 0 20px rgba(255, 0, 68, 1),
+            0 0 30px rgba(255, 0, 68, 0.8),
+            0 0 40px rgba(255, 0, 68, 0.6),
+            5px 5px 10px rgba(0, 0, 0, 0.8);
+    }
+    75% {
+        transform: translateX(5px) rotate(2deg);
+        text-shadow: 
+            0 0 20px rgba(255, 0, 68, 1),
+            0 0 30px rgba(255, 0, 68, 0.8),
+            0 0 40px rgba(255, 0, 68, 0.6),
+            5px 5px 10px rgba(0, 0, 0, 0.8);
+    }
+}
+
+img {
+    border-radius: 20px;
+    box-shadow: 
+        0 0 30px rgba(255, 0, 68, 0.6),
+        0 15px 50px rgba(0, 0, 0, 0.8);
+    margin-bottom: 50px;
+    border: 5px solid #ff0044;
+    transition: transform 0.3s ease;
+    animation: imagePulse 2s ease-in-out infinite;
+}
+
+@keyframes imagePulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 
+            0 0 30px rgba(255, 0, 68, 0.6),
+            0 15px 50px rgba(0, 0, 0, 0.8);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 
+            0 0 50px rgba(255, 0, 68, 0.8),
+            0 20px 60px rgba(0, 0, 0, 0.9);
+    }
+}
+
+img:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 
+        0 0 60px rgba(255, 0, 68, 1),
+        0 20px 70px rgba(0, 0, 0, 1);
+}
+
+p {
+    margin-top: 20px;
+}
+
+a {
+    display: inline-block;
+    padding: 20px 60px;
+    font-size: 24px;
+    font-weight: 900;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #ff0044 0%, #ff3366 50%, #ff0044 100%);
+    border-radius: 50px;
+    border: 4px solid #ff6688;
+    box-shadow: 
+        0 0 20px rgba(255, 0, 68, 0.6),
+        0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+    animation: buttonGlow 2s ease-in-out infinite;
+}
+
+@keyframes buttonGlow {
+    0%, 100% {
+        box-shadow: 
+            0 0 20px rgba(255, 0, 68, 0.6),
+            0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    50% {
+        box-shadow: 
+            0 0 40px rgba(255, 0, 68, 0.9),
+            0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+}
+
+a::before {
+    content: '⚠️';
+    position: absolute;
+    left: 15px;
+    font-size: 20px;
+    animation: warningBlink 1s ease-in-out infinite;
+}
+
+a::after {
+    content: '⚠️';
+    position: absolute;
+    right: 15px;
+    font-size: 20px;
+    animation: warningBlink 1s ease-in-out infinite;
+}
+
+@keyframes warningBlink {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
+}
+
+a:hover {
+    transform: translateY(-5px) scale(1.08);
+    background: linear-gradient(135deg, #ff3366 0%, #ff6688 50%, #ff3366 100%);
+    box-shadow: 
+        0 0 50px rgba(255, 0, 68, 1),
+        0 15px 50px rgba(0, 0, 0, 0.8);
+    border-color: #ff88aa;
+}
+
+a:active {
+    transform: translateY(-2px) scale(1.05);
+}
+
+/* Additional angry emoji */
+p::before {
+    content: '💢';
+    position: fixed;
+    font-size: 60px;
+    bottom: 15%;
+    left: 15%;
+    animation: angryFloat 6s ease-in-out infinite reverse;
+    opacity: 0.3;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5em;
+        letter-spacing: 3px;
+    }
+    
+    img {
+        width: 250px !important;
+        height: 250px !important;
+    }
+    
+    a {
+        padding: 15px 40px;
+        font-size: 20px;
+    }
+}

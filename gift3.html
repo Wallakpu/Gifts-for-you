@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gift3</title>
+    <link rel="stylesheet" href="gift3.css">
+</head>
+<body>
+    <div class="text">
+    <div class="one">Hey dear,<br> I can't possibly hand out a real flower for you so i hoe you enjoy this virtual flower bitch! Do smth for me too or else ill tear this down huhu</div>
+    <img src="img8.jpg" alt="Gift Image 3" width="30%">
+    </div>
+    <p><a href="gifts.html">BACK</a></p>
+
+    <script>
+        const img = document.querySelector('.text img');
+        img.addEventListener('click', function() {
+            this.classList.add('accepted');
+            
+            // Optional: Create heart explosion effect
+            for(let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.textContent = '💖';
+                    heart.style.position = 'fixed';
+                    heart.style.left = this.getBoundingClientRect().left + 'px';
+                    heart.style.top = this.getBoundingClientRect().top + 'px';
+                    heart.style.fontSize = '30px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.animation = `heartBurst ${0.8 + Math.random() * 0.4}s ease-out forwards`;
+                    heart.style.setProperty('--angle', Math.random() * 360 + 'deg');
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 1200);
+                }, i * 50);
+            }
+        });
+
+        // Add heart burst animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes heartBurst {
+                0% {
+                    transform: translate(0, 0) rotate(0deg) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(calc(cos(var(--angle)) * 150px), calc(sin(var(--angle)) * 150px)) rotate(720deg) scale(0);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

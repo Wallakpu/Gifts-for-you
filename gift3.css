@@ -1,0 +1,352 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe4f0 25%, #ffd8ea 50%, #ffcce5 75%, #ffc0e0 100%);
+    font-family: 'Brush Script MT', 'Lucida Handwriting', cursive, 'Comic Sans MS', sans-serif;
+    padding: 40px 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Floating hearts background */
+body::before {
+    content: '🌸';
+    position: absolute;
+    font-size: 100px;
+    top: 5%;
+    left: 8%;
+    animation: floatDecor 8s ease-in-out infinite;
+    opacity: 0.15;
+}
+
+body::after {
+    content: '💐';
+    position: absolute;
+    font-size: 90px;
+    bottom: 10%;
+    right: 10%;
+    animation: floatDecor 9s ease-in-out infinite reverse;
+    opacity: 0.15;
+}
+
+@keyframes floatDecor {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-30px) rotate(15deg);
+    }
+}
+
+.text {
+    position: relative;
+    background: linear-gradient(to bottom, #fff9fc, #ffffff);
+    padding: 50px 60px 50px 50px;
+    border-radius: 15px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    max-width: 800px;
+    width: 90%;
+    margin-bottom: 40px;
+    border: 3px solid #ffb3d9;
+    animation: letterEntrance 1.5s ease-out;
+    background-image: 
+        linear-gradient(rgba(255, 179, 217, 0.03) 1px, transparent 1px);
+    background-size: 100% 35px;
+}
+
+@keyframes letterEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px) rotate(-5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+/* Paper texture effect */
+.text::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 29px,
+            rgba(255, 179, 217, 0.1) 29px,
+            rgba(255, 179, 217, 0.1) 30px
+        );
+    pointer-events: none;
+    border-radius: 15px;
+}
+
+.one {
+    font-size: 24px;
+    line-height: 35px;
+    color: #4a4a4a;
+    text-align: left;
+    position: relative;
+    z-index: 2;
+    font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.8);
+    margin-bottom: 20px;
+}
+
+.one::first-letter {
+    font-size: 38px;
+    color: #ff1a8c;
+    font-weight: bold;
+}
+
+/* Cute flower sticker on the side */
+.text img {
+    position: absolute;
+    top: -30px;
+    right: -40px;
+    width: 180px !important;
+    height: auto;
+    transform: rotate(15deg);
+    filter: drop-shadow(0 10px 25px rgba(255, 105, 180, 0.4));
+    animation: stickerBob 3s ease-in-out infinite;
+    z-index: 10;
+    border: 5px solid white;
+    border-radius: 20px;
+    background: white;
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+@keyframes stickerBob {
+    0%, 100% {
+        transform: rotate(15deg) translateY(0);
+    }
+    50% {
+        transform: rotate(18deg) translateY(-10px);
+    }
+}
+
+.text img:hover {
+    animation: stickerWiggle 0.5s ease-in-out;
+    transform: rotate(20deg) scale(1.1);
+}
+
+@keyframes stickerWiggle {
+    0%, 100% {
+        transform: rotate(15deg) scale(1);
+    }
+    25% {
+        transform: rotate(20deg) scale(1.05);
+    }
+    75% {
+        transform: rotate(10deg) scale(1.05);
+    }
+}
+
+/* Clicked/accepted state */
+.text img.accepted {
+    animation: acceptAnimation 1s ease-out forwards;
+}
+
+@keyframes acceptAnimation {
+    0% {
+        transform: rotate(15deg) scale(1);
+        opacity: 1;
+    }
+    30% {
+        transform: rotate(0deg) scale(1.3);
+        opacity: 1;
+        filter: drop-shadow(0 0 30px rgba(255, 105, 180, 1)) brightness(1.5);
+    }
+    60% {
+        transform: rotate(360deg) scale(1.5);
+        opacity: 0.8;
+    }
+    100% {
+        transform: rotate(720deg) scale(0) translateY(-200px);
+        opacity: 0;
+        filter: drop-shadow(0 0 50px rgba(255, 105, 180, 0)) brightness(2);
+    }
+}
+
+/* Stamp effect on letter */
+.text::after {
+    content: '💌';
+    position: absolute;
+    bottom: 20px;
+    right: 25px;
+    font-size: 40px;
+    opacity: 0.3;
+    transform: rotate(-10deg);
+    z-index: 1;
+}
+
+p {
+    margin-top: 30px;
+    animation: fadeInUp 2s ease-out 0.5s backwards;
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+a {
+    display: inline-block;
+    padding: 18px 50px;
+    font-size: 22px;
+    font-weight: 900;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #ff69b4 0%, #ff8dc7 50%, #ffa8d8 100%);
+    border-radius: 50px;
+    border: 4px solid #ff1a8c;
+    box-shadow: 
+        0 10px 30px rgba(255, 105, 180, 0.4),
+        inset 0 2px 10px rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    letter-spacing: 2px;
+    font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+    position: relative;
+    overflow: hidden;
+}
+
+a::before {
+    content: '← ';
+    font-size: 24px;
+    margin-right: 5px;
+    transition: transform 0.3s ease;
+    display: inline-block;
+}
+
+a:hover::before {
+    transform: translateX(-5px);
+    animation: arrowBounce 0.6s ease-in-out infinite;
+}
+
+@keyframes arrowBounce {
+    0%, 100% {
+        transform: translateX(-5px);
+    }
+    50% {
+        transform: translateX(-10px);
+    }
+}
+
+a::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+a:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+a:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: linear-gradient(135deg, #ff8dc7 0%, #ffa8d8 50%, #ffc2e6 100%);
+    box-shadow: 
+        0 15px 40px rgba(255, 105, 180, 0.6),
+        inset 0 2px 10px rgba(255, 255, 255, 0.5),
+        0 0 30px rgba(255, 105, 180, 0.4);
+    border-color: #ff4da6;
+}
+
+a:active {
+    transform: translateY(-2px) scale(1.03);
+}
+
+/* Sparkles around the letter */
+p::before {
+    content: '🌟';
+    position: absolute;
+    left: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 40px;
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+p::after {
+    content: '🌟';
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 40px;
+    animation: twinkle 2s ease-in-out infinite 1s;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: translateY(-50%) scale(1) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-50%) scale(1.2) rotate(180deg);
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .text {
+        padding: 40px 30px 40px 30px;
+        width: 95%;
+    }
+    
+    .one {
+        font-size: 20px;
+        line-height: 32px;
+    }
+    
+    .text img {
+        width: 120px !important;
+        right: -20px;
+        top: -20px;
+    }
+    
+    a {
+        padding: 15px 40px;
+        font-size: 18px;
+    }
+    
+    p::before,
+    p::after {
+        font-size: 30px;
+        left: -45px;
+        right: -45px;
+    }
+}
